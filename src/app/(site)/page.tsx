@@ -252,6 +252,15 @@ export default async function HomePage() {
         </div>
       </Section>
 
+      <div className="container-page flex flex-wrap gap-3 py-5">
+        <Link href="/shop/category/starlink-kits-routers" className={buttonClasses("outline", "md")}>
+          Starlink Kits in Rwanda
+        </Link>
+        <Link href="/cctv-installation" className={buttonClasses("outline", "md")}>
+          CCTV Installation in Kigali
+        </Link>
+      </div>
+
       {/* Software development services */}
       <Section tone="surface">
         <div className="container-page">
@@ -264,7 +273,7 @@ export default async function HomePage() {
                 href="/software-development"
                 className={buttonClasses("primary", "md")}
               >
-                Explore services
+                Software Development in Kigali
               </Link>
             }
           />

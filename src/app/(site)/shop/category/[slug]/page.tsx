@@ -33,7 +33,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     `Buy ${category.name.toLowerCase()} from Uthman IY in Gisozi, Kigali. Clear prices in RWF, free delivery across Rwanda and installation by our own team.`;
 
   return {
-    title: `${category.name} in Kigali`,
+    title:
+      category.slug === "starlink-kits-routers"
+        ? "Starlink Kits & Accessories in Rwanda"
+        : `${category.name} in Kigali`,
     description,
     alternates: { canonical: `/shop/category/${category.slug}` },
   };

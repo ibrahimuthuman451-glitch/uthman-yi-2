@@ -80,6 +80,14 @@ export default async function SoftwareProductPage({ params }: { params: Params }
                   Discuss a partnership
                 </Link>
               </div>
+              {product.slug === "matchvision-ai" ? (
+                <a
+                  href="https://github.com/ibrahimuthuman451-glitch/matchvision-ai"
+                  className={`${buttonClasses("outline", "md")} mt-3`}
+                >
+                  View MatchVision AI on GitHub
+                </a>
+              ) : null}
               {product.demoUrl ? (
                 <p className="mt-3 text-xs text-muted">
                   A demonstration link is published below. It is labelled with its limitations and

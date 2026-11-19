@@ -14,11 +14,18 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return { title: "Service not found" };
+  const searchTitles: Record<string, string> = {
+    "website-design-development": "Website Design & Development in Kigali",
+    "web-application-development": "Custom Web App Development in Rwanda",
+    "mobile-application-development": "Mobile App Development in Rwanda",
+  };
+  const title = searchTitles[service.slug] ?? service.title;
+
   return {
-    title: service.title,
+    title,
     description: service.summary,
     alternates: { canonical: `/software-development/${service.slug}` },
-    openGraph: { title: `${service.title} | Uthman IY`, description: service.summary },
+    openGraph: { title: `${title} | Uthman IY`, description: service.summary },
   };
 }
 

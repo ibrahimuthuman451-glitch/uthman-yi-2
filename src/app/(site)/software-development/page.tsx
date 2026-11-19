@@ -10,7 +10,7 @@ import { InquiryForm } from "@/components/site/inquiry-form";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Software development services",
+  title: "Custom Software Development in Kigali",
   description:
     "Uthman IY builds websites, e-commerce stores, custom business software, web and mobile applications, AI solutions and automation for organisations in Rwanda.",
   alternates: { canonical: "/software-development" },
@@ -26,16 +26,16 @@ export default async function SoftwareDevelopmentPage() {
           <div>
             <p className="eyebrow text-brand-300">Division B</p>
             <h1 className="mt-3 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
-              Software development, built around your operation.
+              Software Development for Businesses in Rwanda
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-navy-200">
-              We design and deliver websites, online stores, internal systems, mobile applications
-              and automation for businesses and institutions. Every engagement starts with your
-              process, not a template.
+              We build websites, web apps, mobile apps and custom business software for companies
+              in Kigali and across Rwanda. Tell us what you need to build or automate so we can
+              discuss the scope and prepare a quote.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="#request-quote" size="lg">
-                Request a quote
+                Request a Software Quote
               </ButtonLink>
               <Link
                 href="/software"
