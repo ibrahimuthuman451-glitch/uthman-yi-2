@@ -10,32 +10,44 @@ import { featureStatusLabels, softwareStatusLabels } from "@/lib/constants";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Our software",
+  title: "Business Software & Product Catalog",
   description:
-    "Uthman IY builds and owns MatchVision AI (football analytics), Digital Discipline (focus and digital habits) and Tender AI (tender discovery). See the honest status of each product.",
+    "Explore TaxOps Rwanda, Tender AI, MatchVision AI and Digital Discipline, or ask Uthman YI Ltd to build a website or custom software for your business.",
   alternates: { canonical: "/software" },
 };
 
+function softwareWhatsApp(message: string) {
+  return `https://wa.me/250785779207?text=${encodeURIComponent(message)}`;
+}
+
+const demoWhatsApp = softwareWhatsApp(
+  "Hello Uthman YI Ltd, I found your software catalog and would like to ask about a demo.",
+);
+
+const businessAppWhatsApp = softwareWhatsApp(
+  "Hello Uthman YI Ltd, I would like to share what my business needs from your planned business management app.",
+);
+
 export default async function SoftwareOverviewPage() {
   const products = await listSoftwareProducts();
+  const hasTaxOps = products.some((product) => product.slug === "taxops-rwanda" || product.name.trim().toLowerCase() === "taxops rwanda");
 
   return (
     <>
       <section className="hero-grid bg-navy-950 py-10 text-white sm:py-12">
         <div className="container-page">
-          <p className="eyebrow text-brand-300">Division C</p>
+          <p className="eyebrow text-brand-300">UTHMAN YI LTD · SOFTWARE CATALOG</p>
           <h1 className="mt-3 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
-            Our software: products built and owned by Uthman IY.
+            Software for the work you do every day.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-navy-200">
-            These products are separate from our client development work. Each one is at a different
-            stage, and every product page states what exists today, what is experimental and what is
-            still planned.
+            Explore our products and prototypes, or ask us to build a website or an app to manage
+            sales, stock and reporting for your business.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact?type=PARTNERSHIP" className={buttonClasses("primary", "lg")}>
-              Discuss a partnership
-            </Link>
+            <a href={demoWhatsApp} className={buttonClasses("primary", "lg")}>
+              Ask for a demo on WhatsApp
+            </a>
             <Link
               href="/software-development"
               className={buttonClasses(
@@ -44,7 +56,7 @@ export default async function SoftwareOverviewPage() {
                 "border-white/25 bg-transparent text-white hover:bg-white/10",
               )}
             >
-              Client software development
+              Explore custom development
             </Link>
           </div>
         </div>
@@ -54,10 +66,52 @@ export default async function SoftwareOverviewPage() {
         <div className="container-page">
           <SectionHeading
             eyebrow="The product line"
-            title="Three products, three different problems."
-            description="We do not merge these products into one bundle: MatchVision AI, Digital Discipline and Tender AI serve different users and are tracked separately."
+            title="Explore the catalog."
+            description="Check what is available today and which ideas are still being tested."
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
+              <div className="h-1.5 bg-brand-500" aria-hidden="true" />
+              <div className="flex flex-1 flex-col p-6">
+                <div><Badge tone="warning">Sample-data demo</Badge></div>
+                <h3 className="mt-3 text-lg font-semibold text-navy-900">Business Management App</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-muted">
+                  A proposed tool for small businesses to log sales and expenses, track stock
+                  and see simple reports. Not available for purchase yet.
+                </p>
+                <Link
+                  href="/software/business-management-demo"
+                  className="mt-5 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-800"
+                >
+                  Try the sample-data demo
+                </Link>
+                <a
+                  href={businessAppWhatsApp}
+                  className="mt-5 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-800"
+                >
+                  Tell us what your business needs
+                </a>
+              </div>
+            </article>
+            {!hasTaxOps && (
+              <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
+                <div className="h-1.5 bg-brand-600" aria-hidden="true" />
+                <div className="flex flex-1 flex-col p-6">
+                  <div><Badge tone="warning">Prototype</Badge></div>
+                  <h3 className="mt-3 text-lg font-semibold text-navy-900">TaxOps Rwanda</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">
+                    Review exported EBM and accounting files, flag mismatches and prepare records
+                    for an accountant. No live QuickBooks sync or RRA filing.
+                  </p>
+                  <a
+                    href="https://github.com/ibrahimuthuman451-glitch/taxadvisor"
+                    className="mt-5 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-800"
+                  >
+                    View TaxOps source and demo notes
+                  </a>
+                </div>
+              </article>
+            )}
             {products.map((product) => (
               <SoftwareCard key={product.id} product={product} />
             ))}
@@ -70,7 +124,7 @@ export default async function SoftwareOverviewPage() {
           <SectionHeading
             eyebrow="How we label progress"
             title="Every feature carries its real status."
-            description="You should never have to guess whether a feature exists. These labels are used across all three products."
+            description="You should never have to guess whether a feature exists. These labels describe the features shown below."
           />
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {(["LIVE", "EXPERIMENTAL", "PLANNED"] as const).map((status) => (
@@ -83,7 +137,7 @@ export default async function SoftwareOverviewPage() {
                     ? "Released and usable by customers today."
                     : status === "EXPERIMENTAL"
                       ? "Work in progress that may change or be withdrawn. Not sold as a finished feature."
-                      : "Designed and scheduled, but not available yet."}
+                      : "Proposed or in the design stage, but not available yet."}
                 </p>
               </div>
             ))}
@@ -132,6 +186,25 @@ export default async function SoftwareOverviewPage() {
                 </details>
               );
             })}
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="container-page">
+          <div className="grid gap-6 rounded-2xl border border-navy-100 bg-white p-6 shadow-card sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
+            <div>
+              <p className="eyebrow text-brand-700">Custom services</p>
+              <h2 className="mt-2 text-2xl font-bold text-navy-900">Need a tool built for your business?</h2>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
+                Ask about e-commerce websites, sales and inventory dashboards, workflow automation
+                or ongoing website care. Meet us online or at our software desk inside CHIC Building,
+                Kigali, on the ground floor by the entrance near MTN.
+              </p>
+            </div>
+            <Link href="/software-development#request-quote" className={buttonClasses("primary", "md")}>
+              Request a custom quote
+            </Link>
           </div>
         </div>
       </Section>
