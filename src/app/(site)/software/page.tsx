@@ -30,6 +30,8 @@ const businessAppWhatsApp = softwareWhatsApp(
 
 export default async function SoftwareOverviewPage() {
   const products = await listSoftwareProducts();
+  const tenderAI = products.find((product) => product.slug === "tender-ai");
+  const otherProducts = products.filter((product) => product.slug !== "tender-ai");
   const hasTaxOps = products.some((product) => product.slug === "taxops-rwanda" || product.name.trim().toLowerCase() === "taxops rwanda");
 
   return (
@@ -93,6 +95,7 @@ export default async function SoftwareOverviewPage() {
                 </a>
               </div>
             </article>
+            {tenderAI && <SoftwareCard product={tenderAI} />}
             {!hasTaxOps && (
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
                 <div className="h-1.5 bg-brand-600" aria-hidden="true" />
@@ -112,7 +115,7 @@ export default async function SoftwareOverviewPage() {
                 </div>
               </article>
             )}
-            {products.map((product) => (
+            {otherProducts.map((product) => (
               <SoftwareCard key={product.id} product={product} />
             ))}
           </div>
