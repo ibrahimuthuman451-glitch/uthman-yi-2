@@ -132,7 +132,7 @@ export default async function SoftwareOverviewPage() {
               </article>
             )}
             {otherProducts.map((product) => (
-              <SoftwareCard key={product.id} product={product} />
+              <SoftwareCard key={product.id} product={product} demoHref={product.slug === "digital-discipline" ? "/software/digital-discipline-demo" : undefined} />
             ))}
           </div>
         </div>
