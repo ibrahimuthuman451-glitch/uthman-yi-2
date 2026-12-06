@@ -53,7 +53,7 @@ export function softwareStatusTone(status: SoftwareProduct["status"]) {
   }
 }
 
-export function SoftwareCard({ product }: { product: SoftwareProduct }) {
+export function SoftwareCard({ product, demoHref }: { product: SoftwareProduct; demoHref?: string }) {
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
       <div
@@ -83,6 +83,11 @@ export function SoftwareCard({ product }: { product: SoftwareProduct }) {
           View product
           <span aria-hidden="true">→</span>
         </Link>
+        {demoHref && (
+          <Link href={demoHref} className="mt-3 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-800">
+            Try the interactive demo
+          </Link>
+        )}
       </div>
     </article>
   );

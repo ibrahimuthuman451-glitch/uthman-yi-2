@@ -78,6 +78,11 @@ export default async function SoftwareProductPage({ params }: { params: Params }
                     Try the sample replay
                   </Link>
                 )}
+                {product.slug === "digital-discipline" && (
+                  <Link href="/software/digital-discipline-demo" className={buttonClasses("primary", "lg")}>
+                    Try the interactive demo
+                  </Link>
+                )}
                 <Link href={`#early-access`} className={buttonClasses("primary", "lg")}>
                   {product.ctaLabel}
                 </Link>
