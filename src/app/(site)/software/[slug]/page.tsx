@@ -73,6 +73,11 @@ export default async function SoftwareProductPage({ params }: { params: Params }
                 </div>
               ) : null}
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                {product.slug === "matchvision-ai" && (
+                  <Link href="/software/matchvision-demo" className={buttonClasses("primary", "lg")}>
+                    Try the sample replay
+                  </Link>
+                )}
                 <Link href={`#early-access`} className={buttonClasses("primary", "lg")}>
                   {product.ctaLabel}
                 </Link>

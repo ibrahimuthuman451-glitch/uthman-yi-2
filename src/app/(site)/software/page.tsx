@@ -31,7 +31,7 @@ const businessAppWhatsApp = softwareWhatsApp(
 export default async function SoftwareOverviewPage() {
   const products = await listSoftwareProducts();
   const tenderAI = products.find((product) => product.slug === "tender-ai");
-  const otherProducts = products.filter((product) => product.slug !== "tender-ai");
+  const otherProducts = products.filter((product) => !["tender-ai", "matchvision-ai"].includes(product.slug));
   const hasTaxOps = products.some((product) => product.slug === "taxops-rwanda" || product.name.trim().toLowerCase() === "taxops rwanda");
 
   return (
@@ -96,6 +96,22 @@ export default async function SoftwareOverviewPage() {
               </div>
             </article>
             {tenderAI && <SoftwareCard product={tenderAI} />}
+            <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
+              <div className="h-1.5 bg-brand-500" aria-hidden="true" />
+              <div className="flex flex-1 flex-col p-6">
+                <div><Badge tone="warning">Sample-match demo</Badge></div>
+                <h3 className="mt-3 text-lg font-semibold text-navy-900">MatchVision AI</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-muted">
+                  See player movement, key moments, possession and team shape in a tactical football replay.
+                </p>
+                <Link href="/software/matchvision-demo" className="mt-5 text-sm font-semibold text-brand-700 hover:text-brand-800">
+                  Try the sample replay
+                </Link>
+                <Link href="/software/matchvision-ai" className="mt-3 text-sm font-semibold text-brand-700 hover:text-brand-800">
+                  Explore MatchVision AI
+                </Link>
+              </div>
+            </article>
             {!hasTaxOps && (
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
                 <div className="h-1.5 bg-brand-600" aria-hidden="true" />
