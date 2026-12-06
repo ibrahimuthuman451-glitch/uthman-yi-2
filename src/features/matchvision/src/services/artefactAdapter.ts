@@ -405,7 +405,7 @@ export function sampleArtefact(loaded: LoadedArtefact, timeSec: number): Sampled
     ballSpeed = Math.min(45, (Math.sqrt(dx * dx + dy * dy) / dt) * 3.6);
   }
 
-  let carrier = players.find((p) => Math.hypot(p.x - ballX, p.y - ballY) <= 2.2) ?? null;
+  const carrier = players.find((p) => Math.hypot(p.x - ballX, p.y - ballY) <= 2.2) ?? null;
 
   return {
     players,
