@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Business Software & Product Catalog",
   description:
-    "Explore TaxOps Rwanda, Tender AI, MatchVision AI and Digital Discipline, or ask Uthman YI Ltd to build a website or custom software for your business.",
+    "Explore TaxOps Rwanda, Tender AI, MatchVision AI, Digital Discipline and FindPhone Rwanda, or ask Uthman YI Ltd to build a website or custom software for your business.",
   alternates: { canonical: "/software" },
 };
 
@@ -93,6 +93,19 @@ export default async function SoftwareOverviewPage() {
                 >
                   Tell us what your business needs
                 </a>
+              </div>
+            </article>
+            <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
+              <div className="h-1.5 bg-brand-500" aria-hidden="true" />
+              <div className="flex flex-1 flex-col p-6">
+                <div><Badge tone="warning">Interactive prototype</Badge></div>
+                <h3 className="mt-3 text-lg font-semibold text-navy-900">FindPhone Rwanda</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-muted">
+                  Explore phone ownership, theft reporting and second-hand device checks for Android and iPhone using fictional devices. No live tracking or national registry yet.
+                </p>
+                <Link href="/software/findphone-rwanda" className="mt-5 text-sm font-semibold text-brand-700 hover:text-brand-800">
+                  Try FindPhone Rwanda
+                </Link>
               </div>
             </article>
             {tenderAI && <SoftwareCard product={tenderAI} />}
