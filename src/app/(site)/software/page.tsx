@@ -39,6 +39,12 @@ const previewRequest = (product: string) =>
 
 const productDirectory: DirectoryEntry[] = [
   {
+    name: "EventDesk",
+    label: "Private preview",
+    description: "Try split group arrivals, release of unused tickets, and a first-in-line waitlist in one sample event. No live ticket sales.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("EventDesk") }],
+  },
+  {
     name: "ShopDesk Retail",
     label: "Public demo",
     description: "Try tracking stock, sales, credit and expenses with sample products. Not an EBM or tax-filing system.",
