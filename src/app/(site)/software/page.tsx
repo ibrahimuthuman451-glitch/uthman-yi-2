@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Business Software & Product Catalog",
   description:
-    "Explore TaxOps Rwanda, Tender AI, MatchVision AI and Digital Discipline, or ask Uthman YI Ltd to build a website or custom software for your business.",
+    "Explore ShopDesk, FleetDesk, TradeBridge AI, MatchVision AI, Digital Discipline, TaxOps Rwanda, and more from Uthman YI Ltd.",
   alternates: { canonical: "/software" },
 };
 
@@ -27,6 +27,58 @@ const demoWhatsApp = softwareWhatsApp(
 const businessAppWhatsApp = softwareWhatsApp(
   "Hello Uthman YI Ltd, I would like to share what my business needs from your planned business management app.",
 );
+
+type DirectoryEntry = {
+  name: string;
+  label: "Public demo" | "Pilot" | "Prototype" | "Private preview";
+  description: string;
+  links: { label: string; href: string }[];
+};
+const previewRequest = (product: string) =>
+  `mailto:tech@uthmaniy.co.rw?subject=${encodeURIComponent(product + " demo request")}`;
+
+const productDirectory: DirectoryEntry[] = [
+  {
+    name: "ShopDesk Retail",
+    label: "Public demo",
+    description: "Try tracking stock, sales, credit and expenses with sample products. Not an EBM or tax-filing system.",
+    links: [
+      { label: "Try the interactive demo", href: "https://stock.uthmaniy.co.rw/?demo=1#sales" },
+      { label: "Watch in English", href: "https://youtu.be/y6YoBmyvdaY" },
+      { label: "Reba mu Kinyarwanda", href: "https://youtu.be/3G_aGZYWhhY" },
+    ],
+  },
+  {
+    name: "FleetDesk",
+    label: "Pilot",
+    description: "A fleet operations workspace for trips, maintenance and payroll records. It does not send money or file returns.",
+    links: [{ label: "Open FleetDesk", href: "https://fleet.uthmaniy.co.rw/" }],
+  },
+  {
+    name: "TradeBridge AI",
+    label: "Prototype",
+    description: "A hackathon prototype that demonstrates supplier discovery and offer comparison with fictional trade data.",
+    links: [{ label: "Open the prototype", href: "https://tradebridge.uthmaniy.co.rw/" }],
+  },
+  {
+    name: "ShopDesk Hospitality",
+    label: "Private preview",
+    description: "A hotel-first demo for room bookings, restaurant orders, hall rentals and guest feedback.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("ShopDesk Hospitality") }],
+  },
+  {
+    name: "MallDesk",
+    label: "Private preview",
+    description: "A demo for commercial building managers: shops and leases, rent balances, and maintenance tickets.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("MallDesk") }],
+  },
+  {
+    name: "ConstructionDesk",
+    label: "Private preview",
+    description: "A sample workspace for construction site progress, materials, equipment, project costs and variations.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("ConstructionDesk") }],
+  },
+];
 
 export default async function SoftwareOverviewPage() {
   const products = await listSoftwareProducts();
@@ -72,6 +124,25 @@ export default async function SoftwareOverviewPage() {
             description="Check what is available today and which ideas are still being tested."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {productDirectory.map((entry) => (
+              <article key={entry.name} className="flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
+                <div className="h-1.5 bg-brand-500" aria-hidden="true" />
+                <div className="flex flex-1 flex-col p-6">
+                  <div><Badge tone={entry.label === "Private preview" ? "neutral" : "warning"}>{entry.label}</Badge></div>
+                  <h3 className="mt-3 text-lg font-semibold text-navy-900">{entry.name}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-muted">{entry.description}</p>
+                  <ul className="mt-5 space-y-2">
+                    {entry.links.map((link) => (
+                      <li key={link.href}>
+                        <a href={link.href} className="text-sm font-semibold text-brand-700 hover:text-brand-800">
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
             <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
               <div className="h-1.5 bg-brand-500" aria-hidden="true" />
               <div className="flex flex-1 flex-col p-6">
