@@ -78,6 +78,12 @@ const productDirectory: DirectoryEntry[] = [
     description: "A sample workspace for construction site progress, materials, equipment, project costs and variations.",
     links: [{ label: "Request a walkthrough", href: previewRequest("ConstructionDesk") }],
   },
+  {
+    name: "BusDesk",
+    label: "Private preview",
+    description: "Try configurable bus routes, seat bookings, passenger manifests, sample invoices and branch staff records. No live ticket sales.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("BusDesk") }],
+  },
 ];
 
 export default async function SoftwareOverviewPage() {
