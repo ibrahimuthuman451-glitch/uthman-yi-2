@@ -84,6 +84,54 @@ const productDirectory: DirectoryEntry[] = [
     description: "Try configurable bus routes, seat bookings, passenger manifests, sample invoices and branch staff records. No live ticket sales.",
     links: [{ label: "Request a walkthrough", href: previewRequest("BusDesk") }],
   },
+  {
+    name: "PrintDesk",
+    label: "Private preview",
+    description: "A workflow for print shops to quote copy and finishing jobs, record deposits, and track orders through pickup.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("PrintDesk") }],
+  },
+  {
+    name: "RepairDesk",
+    label: "Private preview",
+    description: "A workshop demo for device intake, repair estimates, approvals, technician assignments, and pickup.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("RepairDesk") }],
+  },
+  {
+    name: "LaundryDesk",
+    label: "Private preview",
+    description: "A laundry workflow for priced intake, deposits, wash status and pickup.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("LaundryDesk") }],
+  },
+  {
+    name: "RentalDesk",
+    label: "Private preview",
+    description: "Check date-based equipment availability, quotes, reservations and returns.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("RentalDesk") }],
+  },
+  {
+    name: "TourDesk",
+    label: "Private preview",
+    description: "Manage sample itineraries, group quotes, booking deposits and guide assignments.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("TourDesk") }],
+  },
+  {
+    name: "RestaurantDesk",
+    label: "Private preview",
+    description: "Try table and takeaway orders, kitchen tickets and a daily sales summary.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("RestaurantDesk") }],
+  },
+  {
+    name: "ForexDesk",
+    label: "Private preview",
+    description: "A bureau-counter demo using fictional exchange rates and sample cash drawers. No real exchange or trading.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("ForexDesk") }],
+  },
+  {
+    name: "MosqueDesk",
+    label: "Private preview",
+    description: "Manage a sample prayer timetable, announcements, volunteer duties and a donation and expense ledger.",
+    links: [{ label: "Request a walkthrough", href: previewRequest("MosqueDesk") }],
+  },
 ];
 
 export default async function SoftwareOverviewPage() {
